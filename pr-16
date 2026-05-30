@@ -1,0 +1,127 @@
+#include <iostream>
+#include <string>
+
+// ---------- 1 ----------
+void averageEvenOdd(int* arr, int size) {
+    int evenSum = 0, oddSum = 0;
+    int evenCount = 0, oddCount = 0;
+
+    for (int i = 0; i < size; i++) {
+        if (*(arr + i) % 2 == 0) {
+            evenSum += *(arr + i);
+            evenCount++;
+        } else {
+            oddSum += *(arr + i);
+            oddCount++;
+        }
+    }
+
+    if (evenCount > 0)
+        std::cout << "Average even: " << (double)evenSum / evenCount << std::endl;
+    else
+        std::cout << "No even elements\n";
+
+    if (oddCount > 0)
+        std::cout << "Average odd: " << (double)oddSum / oddCount << std::endl;
+    else
+        std::cout << "No odd elements\n";
+}
+
+// ---------- 2 ----------
+void findStrings(std::string* arr, int size) {
+    std::string shortest = *arr;
+    std::string longest = *arr;
+
+    for (int i = 1; i < size; i++) {
+        if ((arr + i)->length() < shortest.length())
+            shortest = *(arr + i);
+
+        if ((arr + i)->length() > longest.length())
+            longest = *(arr + i);
+    }
+
+    std::cout << "Shortest string: " << shortest 
+              << " (length: " << shortest.length() << ")\n";
+
+    std::cout << "Longest string: " << longest 
+              << " (length: " << longest.length() << ")\n";
+}
+
+// ---------- 3 ----------
+void sumReverse(double* arr, int size) {
+    double sum = 0;
+
+    for (int i = size - 1; i >= 0; i--) {
+        sum += *(arr + i);
+    }
+
+    std::cout << "Sum: " << sum << std::endl;
+}
+
+// ---------- MENU ----------
+void menu() {
+    std::cout << "\n===== MENU =====\n";
+    std::cout << "1 - Average even/odd (int)\n";
+    std::cout << "2 - Strings (shortest/longest)\n";
+    std::cout << "3 - Sum reverse (double)\n";
+    std::cout << "0 - Exit\n";
+    std::cout << "Choose: ";
+}
+
+// ---------- MAIN ----------
+int main() {
+    int choice;
+
+    do {
+        menu();
+        std::cin >> choice;
+
+        if (choice == 1) {
+            int n;
+            std::cout << "Enter size: ";
+            std::cin >> n;
+
+            int* arr = new int[n];
+
+            std::cout << "Enter numbers:\n";
+            for (int i = 0; i < n; i++)
+                std::cin >> *(arr + i);
+
+            averageEvenOdd(arr, n);
+            delete[] arr;
+        }
+
+        else if (choice == 2) {
+            int n;
+            std::cout << "Enter size: ";
+            std::cin >> n;
+
+            std::string* arr = new std::string[n];
+
+            std::cout << "Enter strings:\n";
+            for (int i = 0; i < n; i++)
+                std::cin >> *(arr + i);
+
+            findStrings(arr, n);
+            delete[] arr;
+        }
+
+        else if (choice == 3) {
+            int n;
+            std::cout << "Enter size: ";
+            std::cin >> n;
+
+            double* arr = new double[n];
+
+            std::cout << "Enter numbers:\n";
+            for (int i = 0; i < n; i++)
+                std::cin >> *(arr + i);
+
+            sumReverse(arr, n);
+            delete[] arr;
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
